@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RAHA (HAPPINESS) CARE LLC - Compassionate Home Care</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJc5fM/A3y5wT+v/bK3d1gK9G8gN1s9L/k+hD+g9S/l/e1l/vM2w/" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --purple: #6a1b9a;
+            --purple-dark: #4a148c;
+            --purple-light: #f3e5f5; /* Changed to be softer */
+            --accent: #9c27b0;
+            --secondary-accent: #ffd54f; /* Soft yellow for highlights */
+            --text-dark: #2d033b;
+            --text-muted: #6d5875;
+            --shadow-light: 0 4px 15px rgba(106, 27, 154, 0.1);
+            --shadow-medium: 0 8px 30px rgba(106, 27, 154, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Montserrat", sans-serif;
+            color: var(--text-dark);
+            background-color: #fcfaff; /* Near-white background */
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--purple);
+            color: #fff;
+            border: 2px solid var(--purple);
+        }
+
+        .btn-primary:hover {
+            background: var(--purple-dark);
+            border-color: var(--purple-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--purple-light);
+            transform: translateY(-2px);
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(106, 27, 154, 0.95);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .logo-text {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--secondary-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 6px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--secondary-accent);
+            transition: width 0.3s, left 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        nav ul li a.active {
+            color: var(--secondary-accent);
+            font-weight: 700;
+        }
+
+        nav ul li a.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* HERO SECTION */
+        #home {
+            padding: 0;
+            margin-bottom: 40px;
+        }
+        
+        .hero-card {
+            margin: 60px auto;
+            max-width: 1100px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: fadeInScale 1s ease forwards;
+            transition: transform 0.4s ease;
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-content {
+            padding: 56px;
+            flex: 1;
+        }
+        
+        .hero-image {
+            width: 40%;
+            min-width: 380px;
+            height: 480px;
+            background: url("image2.jpeg") no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .logo-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%; /* Make logo round */
+            border: 3px solid var(--accent);
+        }
+
+        .brand-title .name {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .brand-title .subtitle {
+            color: var(--purple);
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-size: 44px;
+            margin: 20px 0 15px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--purple-dark);
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        /* SECTIONS */
+        section {
+            padding: 70px 0;
+        }
+
+        section:nth-of-type(odd) {
+            background-color: var(--purple-light);
+        }
+
+        section h2 {
+            font-size: 34px;
+            color: var(--purple);
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* SERVICES GRID */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .service-item {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(156, 39, 176, 0.1);
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .service-item i {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .service-item h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--purple-dark);
+            margin-bottom: 10px;
+        }
+
+        /* TESTIMONIALS */
+        #testimonials {
+            /* Applying the user-requested background image */
+            background: var(--purple-light) url('image3.jpeg') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            /* Ensure content is positioned correctly */
+            z-index: 1; 
+        }
+
+        /* Overlay to lighten the image and ensure text readability */
+        #testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(252, 250, 255, 0.85); /* Light, slightly opaque overlay */
+            z-index: 2;
+        }
+
+        /* Ensure all content inside the container is above the overlay */
+        #testimonials .container {
+            position: relative;
+            z-index: 3;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            max-width: 350px;
+            position: relative;
+            border-left: 5px solid var(--accent);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card .author {
+            display: block;
+            font-weight: 700;
+            color: var(--purple-dark);
+        }
+
+        /* FORMS */
+        form {
+            display: grid;
+            gap: 18px;
+            max-width: 600px;
+            margin: 40px auto 0;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        input,
+        textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 8px rgba(156, 39, 176, 0.3);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* CONTACT INFO */
+        .contact-info-block {
+            text-align: center;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 40px auto 0;
+            box-shadow: var(--shadow-light);
+        }
+
+        .contact-info-block p {
+            font-size: 18px;
+            line-height: 2.0;
+        }
+
+        .contact-info-block i {
+            color: var(--purple);
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .contact-info-block a {
+            color: var(--purple-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-info-block a:hover {
+            color: var(--accent);
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--purple-dark);
+            color: #fff;
+            padding: 40px 20px;
+            margin-top: 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-logo {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary-accent);
+            margin-bottom: 10px;
+        }
+        
+        .footer-section h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-accent);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+
+        /* MEDIA QUERIES */
+        @media (max-width: 920px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav ul {
+                gap: 18px;
+            }
+
+            .hero-card {
+                flex-direction: column;
+                margin: 30px auto;
+            }
+
+            .hero-content {
+                padding: 30px;
+            }
+            
+            .hero-image {
+                width: 100%;
+                min-width: auto;
+                height: 300px;
+                order: -1; /* Place image on top */
+            }
+
+            .brand-title .name {
+                font-size: 32px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-section h4 {
+                margin-top: 20px;
+            }
+            
+            .testimonial-card {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            nav ul {
+                display: none; /* Hide nav links on small screens to keep logo/button visible */
+            }
+            
+            nav {
+                padding: 15px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#home" class="logo-text">RAHA CARE</a>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <ul id="navbar-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#appointment" class="btn btn-primary" style="padding: 8px 15px; font-size: 14px;">Get Care Now</a>
+        </div>
+    </nav>
+
+    <section id="home" class="container">
+        <main class="hero-card">
+            <div class="hero-content">
+                <div class="logo-wrap">
+                    <img class="logo" src="logo.jpeg" alt="RAHA (HAPPINESS) CARE LLC logo">
+                    <div class="brand-title">
+                        <span class="name">RAHA</span>
+                        <span class="subtitle">RAHA (HAPPINESS) CARE LLC</span>
+                    </div>
+                </div>
+
+                <h1>Kind, Personalized Home Care — Supporting Comfort & Happiness</h1>
+                <p>
+                    We provide compassionate, professional home care services designed for **safety, comfort, and family-centered support**. Our mission is to bring **'Raha' (Happiness)** into your home.
+                </p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#appointment" class="btn btn-primary">Book a Consultation</a>
+                    <a href="https://wa.me/13522313542" target="_blank" class="btn btn-secondary">💬 Chat on WhatsApp</a>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </main>
+    </section>
+    
+    <section id="about">
+        <div class="container" style="max-width: 800px; text-align: center;">
+            <h2>About Us</h2>
+            <p style="font-size: 17px; color: var(--text-muted); margin-bottom: 25px;">
+                At RAHA (HAPPINESS) CARE LLC, we believe every individual deserves to live with **dignity, comfort, and happiness**.
+                Our mission is simple: to provide quality, compassionate, and personalized home care services that help families feel supported and cared for.
+            </p>
+            <p style="font-size: 16px;">
+                With highly trained caregivers and a **family-first approach**, we tailor our support to meet the unique needs of your loved one, striving to make daily life easier and more enjoyable for everyone.
+            </p>
+        </div>
+    </section>
+    
+    <section id="services">
+        <div class="container">
+            <h2>Our Compassionate Care Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Personal Care</h3>
+                    <p>Assistance with daily living activities like bathing, dressing, grooming, and mobility support.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Companionship</h3>
+                    <p>Meaningful social interaction, conversation, and activities to combat loneliness and encourage mental well-being.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Meal Preparation</h3>
+                    <p>Planning and cooking nutritious meals tailored to dietary needs and preferences right in the client's home.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-car"></i>
+                    <h3>Transportation</h3>
+                    <p>Safe and reliable transport for appointments, errands, or social outings, maintaining independence.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-house-user"></i>
+                    <h3>Respite Care</h3>
+                    <p>Temporary relief for primary family caregivers, allowing them time to rest and recharge with peace of mind.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3>Specialized Care</h3>
+                    <p>Tailored support for clients with specific conditions, including dementia and post-operative recovery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2>What Our Families Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="color: var(--secondary-accent); font-size: 24px;"></i>
+                    <p>RAHA Care has been a blessing. The kindness and professionalism of our caregiver are unmatched. My mother is happier and healthier than she's been in years.</p>
+                    <span class="author">— Sarah K., Mesa, AZ</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="color: var(--secondary-accent); font-size: 24px;"></i>
+                    <p>The transition to home care was seamless. They listened to our needs and matched us perfectly. The communication is excellent and we feel totally supported.</p>
+                    <span class="author">— David M., Client's Son</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left" style="color: var(--secondary-accent); font-size: 24px;"></i>
+                    <p>Affordable, compassionate, and reliable. Knowing my father is safe and comfortable at home thanks to their team gives me true peace of mind. Highly recommend!</p>
+                    <span class="author">— Lisa P., Caregiver's Daughter</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="appointment">
+        <div class="container">
+            <h2>Book Your Free Consultation</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto 30px;">
+                Start the journey to compassionate care today. Fill out the form below and we'll contact you within 24 hours to schedule a no-obligation consultation.
+            </p>
+            <form id="appointmentForm">
+                <input type="text" id="fname" placeholder="First Name" required>
+                <input type="text" id="lname" placeholder="Last Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="tel" id="contactNumber" placeholder="Contact Number (e.g., 352-231-3542)" required>
+                <button type="submit" class="btn-primary">Request Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <div class="contact-info-block">
+                <p>
+                    <i class="fas fa-phone"></i> Phone: 
+                    <a href="tel:+13522313542">+1 352-231-3542</a><br>
+                    <i class="fab fa-whatsapp"></i> WhatsApp: 
+                    <a href="https://wa.me/13522313542" target="_blank">+1 352-231-3542</a><br>
+                </p>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i> Location: 
+                    949 S Longmore, Mesa, Arizona 85202, USA<br>
+                    <i class="fas fa-envelope"></i> Email: 
+                    <a href="mailto:rahahappiness@gmail.com">rahahappiness@gmail.com</a>
+                </p>
+            </div>
+            
+            <h3 style="text-align: center; margin-top: 50px; color: var(--purple);">Or, Send Us a Quick Message</h3>
+            <form id="messageForm">
+                <input type="text" id="mfname" placeholder="First Name" required>
+                <input type="text" id="mlname" placeholder="Last Name" required>
+                <input type="tel" id="mcontact" placeholder="Contact Number" required>
+                <input type="email" id="memail" placeholder="Email Address" required>
+                <textarea id="msg" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">RAHA CARE</div>
+                <p style="font-size: 14px; max-width: 250px;">
+                    Bringing 'Raha' (Happiness) and compassionate, personalized care right into your home.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#appointment">Book Consultation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> +1 352-231-3542</li>
+                    <li><i class="fas fa-envelope"></i> rahahappiness@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Mesa, Arizona, USA</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            &copy; 2025 RAHA (HAPPINESS) CARE LLC — All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar highlight active section
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("#navbar-links li a");
+
+        // Including the 'Get Care Now' button as part of the links array for cleaner logic
+        const allLinks = document.querySelectorAll("nav ul li a, nav .btn-primary");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            let heroHeight = document.getElementById("home").offsetHeight; 
+
+            if (window.scrollY < heroHeight - 100) {
+                current = "home";
+            } else {
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120; 
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute("id");
+                    }
+                });
+            }
+
+            allLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) {
+                    if (!link.classList.contains('btn')) {
+                       link.classList.add("active");
+                    }
+                }
+            });
+        });
+
+        // WhatsApp integration phone number
+        const phoneNumber = "13522313542";
+
+        // APPOINTMENT FORM: Submits details to WhatsApp
+        document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const fname = document.getElementById("fname").value;
+            const lname = document.getElementById("lname").value;
+            const email = document.getElementById("email").value;
+            const contactNumber = document.getElementById("contactNumber").value; 
+
+            const text = `📅 New Consultation Request:%0AName: ${fname} ${lname}%0AContact: ${contactNumber}%0AEmail: ${email}`;
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${text}`, "_blank");
+            this.reset(); 
+        });
+
+        // MESSAGE FORM: Submits details to WhatsApp
+        document.getElementById("messageForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const fname = document.getElementById("mfname").value;
+            const lname = document.getElementById("mlname").value; 
+            const contact = document.getElementById("mcontact").value;
+            const email = document.getElementById("memail").value;
+            const message = document.getElementById("msg").value;
+
+            const text = `✉️ New Message:%0AName: ${fname} ${lname}%0AContact: ${contact}%0AEmail: ${email}%0AMessage: ${message}`;
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${text}`, "_blank");
+            this.reset(); 
+        });
+    </script>
+</body>
+</html>
